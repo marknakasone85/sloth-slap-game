@@ -8,10 +8,10 @@
   const isLocalhost = () => ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const webOnly = () => SS.Net.webOnly(); // web versions (artifact, GitHub Pages) have no Wi-Fi play
   const WEB_ONLY_INFO = [
-    'Wi-Fi games need the home version',
-    'This web version has no Wi-Fi play. On the computer with the',
-    'game folder, double-click share-on-network.command, then',
-    'everyone opens the address its window shows.',
+    'Wi-Fi games need the downloaded game',
+    'This web version has no Wi-Fi play. Download the game from',
+    'github.com/marknakasone85/sloth-slap-game, start share-on-network',
+    'in its folder, and everyone opens the address its window shows.',
   ];
 
   function bg(ctx, t, theme = 'jungle') {
@@ -64,7 +64,7 @@
         const where = this.kind === 'duel' ? 'Slapdown Duel > Host Wi-Fi Battle' : 'Campaign > Host Wi-Fi Game';
         this.info = [
           'To host a Wi-Fi game:',
-          '1. Double-click share-on-network.command in the game folder.',
+          '1. Start share-on-network in the game folder (Mac / Windows / Linux).',
           '2. On THIS computer, open  http://localhost:8000  in your browser.',
           `3. Choose ${where}.`,
         ];
@@ -110,7 +110,7 @@
         return;
       }
       this.menu.draw(ctx);
-      UI.text(ctx, webOnly() ? 'Wi-Fi games only work from the home version, not this web version.'
+      UI.text(ctx, webOnly() ? 'Wi-Fi games need the downloaded game, not this web version.'
         : 'Wi-Fi games: everyone must be on the same home Wi-Fi.', W / 2, H - 20, 13, '#dddddd', 'center');
       UI.backButton(ctx);
     }

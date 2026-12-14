@@ -1,0 +1,49 @@
+# Keeps the downloadable game up to date: after every push to main, GitHub builds
+# sloth-slap-game.zip (plays on Mac, Windows and Linux, see tools/make-download.sh) and puts it
+# on the "download" release. The README links to
+#   https://github.com/marknakasone85/sloth-slap-game/releases/latest/download/sloth-slap-game.zip
+# which always gives the newest zip.
+name: Download zip
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # to update the "download" release and its tag
+
+concurrency:
+  group: download-zip
+  cancel-in-progress: true
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the zip
+        run: sh tools/make-download.sh dist/sloth-slap-game.zip
+
+      - name: Put it on the download release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          short=$(git rev-parse --short HEAD)
+          when=$(date -u +'%Y-%m-%d')
+          title="Download the game (Mac, Windows, Linux)"
+          notes="**Download sloth-slap-game.zip below**, unzip it and double-click **Play The Sloth Slap Game.html**. It plays in your web browser on Mac, Windows and Linux, with no internet or installs needed. HOW TO PLAY.txt inside explains the keys and Wi-Fi games for 2-4 players.
+
+          Or play online: https://marknakasone85.github.io/sloth-slap-game/
+
+          This download updates itself with every change to the game (this one: ${when}, ${short})."
+          # the tag follows the newest version
+          git tag -f download HEAD
+          git push -f origin refs/tags/download
+          if gh release view download >/dev/null 2>&1; then
+            gh release upload download dist/sloth-slap-game.zip --clobber
+            gh release edit download --title "$title" --notes "$notes" --latest
+          else
+            gh release create download dist/sloth-slap-game.zip --title "$title" --notes "$notes" --latest
+          fi

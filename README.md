@@ -6,6 +6,10 @@ A comical cartoon slap-'em-up starring a crew of sloths.
 
 Free, nothing to install. It works on computers, phones and tablets.
 
+## ⬇ [Download the game (Mac, Windows, Linux)](https://github.com/marknakasone85/sloth-slap-game/releases/latest/download/sloth-slap-game.zip)
+
+A small zip (about 200 KB) for playing without internet. Unzip it and double-click **Play The Sloth Slap Game.html**. It always has the newest version.
+
 *Sloth Slap™ is a trademark of Mark A. Nakasone. See [Trademark and copyright](#trademark-and-copyright).*
 
 <p align="center">
@@ -88,10 +92,15 @@ with a slower wind-up, but every slap sends enemies flying. The select screen sh
 ## Play it
 
 ### Play online (computers, phones and tablets)
-**https://marknakasone85.github.io/sloth-slap-game/**: open it in any web browser and play. There's nothing to install, and on phones the touch buttons appear. The campaign, Slapdown Duel vs CPU and 2 players on one keyboard all work online. Wi-Fi games for 2-4 players need the home version (see *Playing together on Wi-Fi*).
+**https://marknakasone85.github.io/sloth-slap-game/**: open it in any web browser and play. There's nothing to install, and on phones the touch buttons appear. The campaign, Slapdown Duel vs CPU and 2 players on one keyboard all work online. Wi-Fi games for 2-4 players need the downloaded game (see *Playing together on Wi-Fi*).
+
+### Download (Mac, Windows, Linux)
+**[Download sloth-slap-game.zip](https://github.com/marknakasone85/sloth-slap-game/releases/latest/download/sloth-slap-game.zip)**, unzip it and double-click **Play The Sloth Slap Game.html**. The game opens in your web browser (Chrome, Edge, Firefox or Safari) and plays without internet. There's nothing to install: no dependencies, no build step, and every graphic and sound is generated in code.
+
+The zip holds the game (`index.html`, `css/`, `js/`), a **HOW TO PLAY.txt** with the keys, and the Wi-Fi sharing starters for all three systems: `share-on-network.command` (Mac), `share-on-network.bat` (Windows) and `share-on-network.sh` (Linux). Wi-Fi sharing needs Python 3 on the sharing computer (free from python.org; Macs and Linux usually have it). GitHub rebuilds the zip after every change (`tools/make-download.sh`, run by `.github/workflows/download.yml`), so the link always gives the newest version.
 
 ### Web browser from the game folder (any OS)
-Double-click `index.html`. That's all: there are no dependencies, no build step, and every graphic and sound is generated in code.
+In this folder (or a copy of it), double-click `index.html`. That's all.
 
 The online version is this same folder served by GitHub Pages. Any static host works the same way (itch.io as an HTML5 game, Netlify), and Wi-Fi play switches itself off on public web addresses.
 
@@ -109,15 +118,16 @@ npm run dist:win     # build dist/*.exe   (best run on Windows)
 
 **Another Mac:** in Finder, right-click the `Sloth-Slap-Game` folder, choose **Share → AirDrop**, and pick the other Mac. Or copy the folder over with a USB stick. On the other Mac, double-click `index.html`.
 
-**Your home network:** double-click **`share-on-network.command`**. A window opens with this computer's Wi-Fi address, like `http://<wifi-network-address>:8000`. Anyone on the same Wi-Fi can type that into their web browser to play. Keep the window open while people play; close it to stop sharing.
+**Your home network:** double-click **`share-on-network.command`** (Mac) or **`share-on-network.bat`** (Windows), or on Linux run `sh share-on-network.sh` in a terminal. A window opens with this computer's Wi-Fi address, like `http://<wifi-network-address>:8000`. Anyone on the same Wi-Fi can type that into their web browser to play. Keep the window open while people play; close it to stop sharing.
 - Only the game files are shared, read-only. Hidden files, the backup history and settings are never served, and folders can't be browsed (see `tools/share_server.py`).
 - Sharing stops by itself after 3 hours.
 - Only use it on your own home Wi-Fi, not on public Wi-Fi.
-- The first time, macOS may ask whether Python can accept incoming network connections. Click **Allow**, or nobody else can connect.
+- The first time, macOS may ask whether Python can accept incoming network connections (Windows: allow Python on private networks). Click **Allow**, or nobody else can connect.
+- In the downloaded zip, macOS may refuse to open `share-on-network.command` the first time: right-click it, choose **Open**, then **Open** again.
 
 ## Playing on phones and tablets
 
-Phones and tablets play in the web browser. On the computer, double-click `share-on-network.command`, then on the phone (on the same Wi-Fi) open the address it shows, like `http://<wifi-network-address>:8000`. Phones can't open the `index.html` file directly. Or just open the online version: https://marknakasone85.github.io/sloth-slap-game/
+Phones and tablets play in the web browser. On the computer, start `share-on-network` (`.command` on a Mac, `.bat` on Windows, `.sh` on Linux), then on the phone (on the same Wi-Fi) open the address it shows, like `http://<wifi-network-address>:8000`. Phones can't open the `index.html` file directly. Or just open the online version: https://marknakasone85.github.io/sloth-slap-game/
 
 - **Touch buttons** appear the first time you touch the screen, sized for thumbs and anchored to the screen corners (on wide phones they sit mostly in the black bars beside the game). Left: ◀ ▶ to move and CROUCH. Right: SLAP (big), JUMP, BIG, SHOOT, GRENADE and SUPER (glows when your special is ready). Pause is in the top-right corner. Use several fingers at once to run and slap together.
 - Hold the phone **sideways**. If you hold it upright, the game waits and asks you to turn it.
@@ -128,7 +138,7 @@ Phones and tablets play in the web browser. On the computer, double-click `share
 
 ## Playing together on Wi-Fi (2-4 players)
 
-1. **Host** (the computer that runs the game): double-click `share-on-network.command`, then open **http://localhost:8000** in a browser on that same computer.
+1. **Host** (the computer that runs the game): start `share-on-network` from the game folder (`.command` on a Mac, `.bat` on Windows, `sh share-on-network.sh` on Linux), then open **http://localhost:8000** in a browser on that same computer.
    - Co-op: **Campaign → Host Wi-Fi Game**. Battle: **Slapdown Duel → Host Wi-Fi Battle**.
    - Pick your sloth and the lobby shows a **4-digit join code**.
 2. **Everyone else** (computers or phones): open the address shown in the host's sharing window (like `http://<wifi-network-address>:8000`), choose **Join Wi-Fi Game** or **Join Wi-Fi Battle**, type the code, pick a sloth and press **Enter** (or tap) when ready.
@@ -142,7 +152,7 @@ Security: only the host's own computer can start a game, joining needs the code,
 
 ## Backups
 
-The folder is a git repository, so every saved version of the game can be restored. After each finished change Claude saves a backup and keeps all three copies in step: this folder, GitHub (https://github.com/marknakasone85/sloth-slap-game, which also updates the online game) and the claude.ai web version. Ask Claude to "go back to the version from before X" to restore an older one.
+The folder is a git repository, so every saved version of the game can be restored. After each finished change Claude saves a backup and keeps all three copies in step: this folder, GitHub (https://github.com/marknakasone85/sloth-slap-game, which also updates the online game and the download zip) and the claude.ai web version. Ask Claude to "go back to the version from before X" to restore an older one.
 
 ## Controls
 
@@ -180,7 +190,10 @@ js/entities/          fighter.js (sloths + moves + projectiles), enemy.js, ai.js
 js/net/               Wi-Fi play: connection to the host and game-state sync
 js/scenes/            menu, select, campaign, duel, Wi-Fi lobby, ui helpers
 desktop/main.js       Electron wrapper for the Mac/Windows builds
-tools/                home-network share server + Wi-Fi relay, automated tests, image maker
+download/             extra files for the download zip: the "Play" starter and HOW TO PLAY.txt
+share-on-network.*    Wi-Fi sharing starters: .command (Mac), .bat (Windows), .sh (Linux)
+tools/                home-network share server + Wi-Fi relay, automated tests, image maker,
+                      make-download.sh (the zip; .github/workflows/download.yml runs it on GitHub)
 ```
 
 ### Adding content

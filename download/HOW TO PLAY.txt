@@ -1,0 +1,54 @@
+THE SLOTH SLAP™ GAME
+====================
+
+A comical cartoon sloth slap-'em-up: 11 sloths, 17 maps with a boss on each,
+guns, grenades, duels, and co-op for 2 players on one keyboard.
+
+
+PLAY (Mac, Windows, Linux)
+--------------------------
+Double-click "Play The Sloth Slap Game.html". The game opens in your web browser
+(Chrome, Edge, Firefox or Safari). No internet and no installs needed.
+(index.html is the same game.)
+
+The bottom of the screen always shows which key does what. Pause (Esc) has the
+full list under Controls. Gamepads work too.
+
+  Player 1:  A / D move   W jump   S crouch + block   F slap   K big slap
+             H special    R shoot  G grenade          Esc pause
+  Player 2:  arrow keys move, jump and crouch   , slap   . big slap
+             / special    ; shoot  ' grenade          P pause
+
+Your progress and best scores are saved in your browser on this computer.
+
+
+WI-FI GAMES FOR 2-4 PLAYERS (optional)
+--------------------------------------
+One computer shares the game on your home Wi-Fi, and the others (computers,
+phones, tablets) play in their web browser. The sharing computer needs Python 3,
+free from https://www.python.org/downloads/ (Macs and Linux usually have it).
+
+  Mac:      double-click share-on-network.command
+            (the first time macOS may refuse: right-click it -> Open -> Open)
+  Windows:  double-click share-on-network.bat
+            (if Windows asks, allow Python on private networks)
+  Linux:    open a terminal in this folder and run:  sh share-on-network.sh
+
+A window shows an address like http://192.168.x.x:8000. Keep it open while you
+play. On the sharing computer, open http://localhost:8000 and choose
+Campaign -> Host Wi-Fi Game, or Slapdown Duel -> Host Wi-Fi Battle. Everyone else
+types the address from the window into their browser, chooses Join and enters
+the 4-digit code.
+
+Only the game files are shared, read-only, and sharing stops by itself after
+3 hours. Only use it on your own home Wi-Fi, not on public Wi-Fi.
+
+
+PLAY ONLINE INSTEAD
+-------------------
+https://marknakasone85.github.io/sloth-slap-game/
+
+
+Sloth Slap™ and The Sloth Slap Game™ are trademarks of Mark A. Nakasone.
+Copyright © 2026 Mark A. Nakasone. All rights reserved. Free to play: please
+don't copy, publish or sell the game, its sloths or its artwork without permission.
