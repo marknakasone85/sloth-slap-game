@@ -19,6 +19,7 @@ cp img/favicon-32.png img/icon-192.png img/apple-touch-icon.png "$d/img/"  # its
 cp download/* "$d/"                              # "Play The Sloth Slap Game.html", "HOW TO PLAY.txt"
 cp share-on-network.command share-on-network.bat share-on-network.sh "$d/"  # Wi-Fi: Mac, Windows, Linux
 cp tools/share_server.py "$d/tools/"
+cp LICENSE "$d/LICENSE.txt"                      # free to play and share, all rights reserved
 chmod +x "$d/share-on-network.command" "$d/share-on-network.sh"
 find "$d" -name .DS_Store -delete
 

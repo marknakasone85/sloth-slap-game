@@ -221,4 +221,4 @@ Real places (Italy, China, Washington DC, Egypt, New York City) appear only as c
 
 Sloth Slap™ and The Sloth Slap Game™ are trademarks of Mark A. Nakasone.
 
-Copyright © 2026 Mark A. Nakasone. All rights reserved. The code is public so people can see how the game is made and play it, but it is not open source: please don't copy, publish or sell the game, its sloths or its artwork without permission.
+Copyright © 2026 Mark A. Nakasone. All rights reserved. **The game is free to play:** anyone may play it, online or downloaded, and share the link or the unchanged download with anyone, for free. The code is public so people can see how the game is made, but it is not open source: please don't sell it, publish a changed copy, or reuse its code, sloths or artwork without permission. The full terms are in [LICENSE](LICENSE).

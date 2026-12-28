@@ -34,7 +34,7 @@ ztmp=$(mktemp -d)
 if sh tools/make-download.sh "$ztmp/game.zip" >/dev/null; then
   have=$(unzip -Z1 "$ztmp/game.zip")
   need=$( (grep -o -E '(src|href)="(js|css|img)/[^"]+"' index.html | sed -E 's/^[a-z]+="//; s/"$//'; \
-    printf '%s\n' "Play The Sloth Slap Game.html" "HOW TO PLAY.txt" share-on-network.command share-on-network.bat share-on-network.sh tools/share_server.py) )
+    printf '%s\n' "Play The Sloth Slap Game.html" "HOW TO PLAY.txt" LICENSE.txt share-on-network.command share-on-network.bat share-on-network.sh tools/share_server.py) )
   missing=""
   while IFS= read -r f; do
     printf '%s\n' "$have" | grep -qxF "sloth-slap-game/$f" || missing="$missing [$f]"
